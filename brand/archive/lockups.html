@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convito — Varian lockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF6EF; --cream:#F2EFE6; --paper:#fff;
+    --espresso:#241C16; --soft:#5A4F46; --hair:#E1D9CB;
+    --brass:#C0A062; --terracotta:#B07A5A; --olive:#6E7459;
+    --green:#14342B; --champagne:#E8DCC8; --gold:#C8A96A; --night:#12100E;
+    --serif:"Fraunces",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;overflow-x:hidden;background:var(--ivory);color:var(--espresso);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 110px}
+  .eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);font-weight:600;margin:0 0 16px}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.05;padding-top:56px}
+  h2{font-size:clamp(22px,3.4vw,32px);margin-bottom:6px}
+  h3{font-size:19px}
+  .lede{color:var(--soft);font-size:15px;max-width:60ch;margin:16px 0 0}
+  section{padding-top:64px}
+  .note{font-size:12.5px;color:var(--soft);margin:10px 0 0;max-width:66ch}
+
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+  .card{background:var(--paper);border:1px solid var(--hair);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .card.full{grid-column:1 / -1}
+  .stage{height:220px;display:flex;align-items:center;justify-content:center;padding:24px;position:relative}
+  .stage.ivory{background:var(--ivory)}
+  .stage.cream{background:var(--cream)}
+  .stage.dark{background:var(--night)}
+  .tag{position:absolute;top:14px;left:14px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:5px 9px;border-radius:999px;background:rgba(36,28,22,.06);color:var(--soft)}
+  .stage.dark .tag{background:rgba(232,220,200,.14);color:var(--champagne)}
+  .body{padding:20px 22px 24px;border-top:1px solid var(--hair);flex:1}
+  .body .kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);font-weight:600;margin-bottom:6px}
+  .body p{margin:0;font-size:13.5px;color:var(--soft)}
+  .specs{margin-top:14px;font-size:12px;color:var(--soft);display:grid;gap:4px}
+  .specs b{color:var(--espresso);font-weight:600}
+
+  .phone-row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .mini{width:170px;border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:var(--paper)}
+  .mini .bar{display:flex;align-items:center;gap:5px;padding:7px 9px;background:#F7F4EE;border-bottom:1px solid var(--hair)}
+  .mini .bar i{width:5px;height:5px;border-radius:50%;background:#D9D1C4;display:block}
+  .mini .bar span{margin-left:4px;font-size:7px;color:#9A8F82}
+  .mini .nav{display:flex;align-items:center;justify-content:space-between;padding:9px 11px}
+  .mini .nav .b{font-family:var(--serif);font-size:16px}
+  .mini .nav .m{display:flex;flex-direction:column;gap:2.5px}
+  .mini .nav .m i{width:12px;height:1.2px;background:var(--espresso);display:block}
+  .mini .body2{padding:10px 11px 14px;border-top:1px solid var(--hair)}
+  .mini .body2 .t{font-family:var(--serif);font-size:13px;line-height:1.2}
+  .mini .body2 .s{font-size:8px;color:var(--soft);margin-top:4px}
+
+  .table{width:100%;border-collapse:collapse;margin-top:10px;background:var(--paper);border:1px solid var(--hair);border-radius:10px;overflow:hidden;font-size:13px}
+  .table th,.table td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--hair);vertical-align:top}
+  .table th{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .table tr:last-child td{border-bottom:0}
+  .table td:first-child{white-space:nowrap;color:var(--soft)}
+
+  .decide{background:var(--green);color:var(--champagne);border-radius:12px;padding:38px 36px;margin-top:64px}
+  .decide .eyebrow{color:rgba(232,220,200,.6)}
+  .decide h2{color:#F4EEE2;font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+  .decide ol{margin:0;padding-left:20px;display:grid;gap:14px;font-size:14.5px;color:rgba(232,220,200,.9)}
+  .decide b{color:#F4EEE2}
+  .decide .rec{color:var(--gold);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+
+  footer{margin-top:62px;border-top:1px solid var(--hair);padding-top:22px;font-size:12px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  @media (max-width:760px){.cards{grid-template-columns:1fr}.decide{padding:28px 22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Arsip keputusan · varian lockup</p>
+  <h1>Berapa banyak versi logo yang benar-benar dibutuhkan?</h1>
+  <p class="lede">Satu identitas, tiga bentuk wajib, dan satu bentuk opsional yang perlu kamu putuskan. Semua contoh memakai lengkung dan serif yang sama — tidak ada yang digambar ulang.</p>
+
+  <section>
+    <h2>Tiga yang wajib</h2>
+    <p class="note">Ketiganya turunan langsung dari arah A. Tidak ada bentuk dari arah lain yang dipinjam.</p>
+
+    <div class="cards">
+
+      <article class="card">
+        <div class="stage ivory">
+          <span class="tag">L1 · utama</span>
+          <svg width="230" viewBox="0 0 380 175" aria-label="Lockup bertumpuk Convito">
+            <path d="M163 64V45a27 27 0 0 1 54 0v19" fill="none" stroke="#C0A062" stroke-width="2.5"/>
+            <text x="190" y="128" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="62" fill="#241C16">Convito</text>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="kicker">L1 · bertumpuk</div>
+          <h3>Lengkung di atas wordmark</h3>
+          <p>Bentuk utama. Dipakai saat logo boleh bernapas: halaman utama, sampul undangan, materi cetak, OG image.</p>
+          <div class="specs">
+            <span><b>Minimum</b> 160px lebar (layar) · 30mm (cetak)</span>
+            <span><b>Ruang kosong</b> setinggi huruf C di semua sisi</span>
+            <span><b>File</b> convito-wordmark-arch.svg</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stage cream">
+          <span class="tag">L2 · ringkas</span>
+          <svg width="150" viewBox="0 0 360 130" aria-label="Wordmark Convito">
+            <text x="180" y="95" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="58" fill="#241C16">Convito</text>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="kicker">L2 · wordmark saja</div>
+          <h3>Tanpa lengkung</h3>
+          <p>Untuk tempat yang sempit dan sudah ramai: footer, kop email, label kecil, dan tempat lain yang tidak muat lengkung. Header tidak memakainya.</p>
+          <div class="specs">
+            <span><b>Minimum</b> 96px lebar</span>
+            <span><b>File</b> wordmark saja, atau convito-wordmark-small.svg bila perlu lengkung</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stage ivory">
+          <span class="tag">L3 · ikon</span>
+          <div style="display:flex;align-items:flex-end;gap:18px">
+            <svg width="72" height="72" viewBox="0 0 64 64" aria-label="Ikon 72"><rect width="64" height="64" rx="14" fill="#14342B"/><path d="M20 46V31a12 12 0 0 1 24 0v15" fill="none" stroke="#E8DCC8" stroke-width="3.5" stroke-linecap="round"/></svg>
+            <svg width="40" height="40" viewBox="0 0 64 64" aria-label="Ikon 40"><rect width="64" height="64" rx="14" fill="#14342B"/><path d="M20 46V31a12 12 0 0 1 24 0v15" fill="none" stroke="#E8DCC8" stroke-width="3.5" stroke-linecap="round"/></svg>
+            <svg width="24" height="24" viewBox="0 0 64 64" aria-label="Ikon 24"><rect width="64" height="64" rx="14" fill="#14342B"/><path d="M20 46V31a12 12 0 0 1 24 0v15" fill="none" stroke="#E8DCC8" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="body">
+          <div class="kicker">L3 · ikon</div>
+          <h3>Lengkung di kotak hijau</h3>
+          <p>Wajah Convito di tempat yang tidak ada ruang untuk teks: favicon, ikon aplikasi, avatar WhatsApp, thumbnail tautan.</p>
+          <div class="specs">
+            <span><b>Minimum</b> 16px</span>
+            <span><b>Garis</b> 3,5–5 (jangan 2,5)</span>
+            <span><b>File</b> favicon.svg</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stage cream">
+          <span class="tag">L2 · gelap</span>
+          <svg width="150" viewBox="0 0 360 130" aria-label="Wordmark Convito gelap">
+            <text x="180" y="95" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="58" fill="#14342B">Convito</text>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="kicker">L2 · untuk latar berwarna</div>
+          <h3>Versi gelap dan terang</h3>
+          <p>Setiap lockup butuh dua versi warna: tinta di atas kertas, champagne di atas hijau tua. Jangan membuat versi ketiga dengan warna baru.</p>
+          <div class="specs">
+            <span><b>File</b> convito-wordmark-arch-dark.svg</span>
+            <span><b>Larangan</b> logo di atas foto tanpa lapisan gelap</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Lockup horizontal: diputuskan tidak dipakai</h2>
+    <p class="note">Di dunia brand, lockup horizontal (ikon di kiri, nama di kanan) biasanya dibuat untuk kop surat, tanda tangan email, dan slide. Tapi aturan kita bilang lengkung selalu <em>di atas</em> wordmark. Jadi ini bukan soal selera — ini soal apakah kita melonggarkan aturan itu.</p>
+
+    <div class="cards">
+      <article class="card full">
+        <div class="stage ivory">
+          <span class="tag">L4 · arsip</span>
+          <svg width="360" viewBox="0 0 480 130" aria-label="Lockup horizontal Convito">
+            <rect x="4" y="33" width="64" height="64" rx="14" fill="#14342B"/>
+            <path d="M22 79V64a12 12 0 0 1 24 0v15" fill="none" stroke="#E8DCC8" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="90" y="86" font-family="Fraunces, Georgia, serif" font-size="56" fill="#241C16">Convito</text>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="kicker">L4 · berdampingan</div>
+          <h3>Ikon di kiri, wordmark di kanan</h3>
+          <p>Terlihat rapi di kop surat dan tanda tangan email, tapi melemahkan satu-satunya aturan bentuk yang kita punya. Kalau dipakai, lengkung harus diperlakukan sebagai tanda terpisah — bukan hiasan di atas huruf — dengan jarak minimal selebar ikon.</p>
+          <div class="specs">
+            <span><b>Minimum</b> 180px lebar total</span>
+            <span><b>Risiko</b> terlihat seperti dua elemen berbeda yang ditempel</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Di mana masing-masing dipakai</h2>
+    <table class="table">
+      <thead><tr><th>Konteks</th><th>Lockup</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td>Header website</td><td>L1</td><td>Lengkung ikut, 110–140px, wajib varian garis tebal. Dipakai di desktop maupun ponsel.</td></tr>
+        <tr><td>Hero halaman utama</td><td>L1</td><td>≥160px; ini tempat lengkung bekerja paling kuat.</td></tr>
+        <tr><td>Sampul undangan</td><td>L1</td><td>≥200px di layar; emas di atas hijau tua, bukan tinta di kertas.</td></tr>
+        <tr><td>Footer</td><td>L2</td><td>Versi champagne di atas hijau, atau tinta di atas kertas.</td></tr>
+        <tr><td>Favicon &amp; ikon aplikasi</td><td>L3</td><td>16–512px, garis tebal.</td></tr>
+        <tr><td>Avatar WhatsApp &amp; media sosial</td><td>L3</td><td>Wordmark tidak terbaca di 40px.</td></tr>
+        <tr><td>OG image &amp; thumbnail tautan</td><td>L1</td><td>Wordmark besar di kertas, tagline di bawah.</td></tr>
+        <tr><td>Kop surat, invoice, email signature</td><td>L2</td><td>Lockup horizontal tidak dibuat. Lengkung boleh di samping hanya di materi cetak.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="decide">
+    <p class="eyebrow">Keputusan</p>
+    <h2>Yang sudah dikunci</h2>
+    <ol>
+      <li><b>Header: lengkung ikut.</b><br><span class="rec">Diputuskan</span> — dipakai di desktop dan ponsel, 110–140px, dengan varian garis tebal.</li>
+      <li><b>Lockup horizontal (L4): tidak dibuat untuk v1.</b><br><span class="rec">Diputuskan</span> — belum ada kop surat atau invoice. Bila nanti dibutuhkan, dibuat sebagai bentuk terpisah.</li>
+      <li><b>Aturan "lengkung selalu di atas": berlaku di layar.</b><br><span class="rec">Diputuskan</span> — dilonggarkan hanya untuk cetak dan tanda tangan email, dengan syarat jarak dan ketebalan tetap.</li>
+    </ol>
+  </div>
+
+  <footer>
+    <span>Convito — varian lockup · November 2026</span>
+    <span>Arsip · tiga keputusan dikunci</span>
+  </footer>
+
+</div>
+</body>
+</html>

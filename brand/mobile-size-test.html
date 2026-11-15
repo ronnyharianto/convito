@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convito — Uji Arah A di layar kecil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF6EF; --cream:#F2EFE6; --paper:#fff;
+    --espresso:#241C16; --soft:#5A4F46; --hair:#E1D9CB;
+    --brass:#C0A062; --terracotta:#B07A5A; --olive:#6E7459; --green:#14342B;
+    --champagne:#E8DCC8; --gold:#C8A96A;
+    --serif:"Fraunces",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;overflow-x:hidden;background:var(--ivory);color:var(--espresso);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px 100px}
+  .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);font-weight:600;margin:0 0 14px}
+  h1,h2{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em}
+  h1{font-size:clamp(32px,8vw,52px);line-height:1.05;padding-top:48px}
+  h2{font-size:clamp(22px,5vw,30px);margin-bottom:6px}
+  .lede{color:var(--soft);font-size:14.5px;margin:14px 0 0;max-width:56ch}
+  section{padding-top:56px}
+  .note{font-size:12.5px;color:var(--soft);margin:10px 0 0}
+
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-items:end;justify-items:center;gap:26px 12px;background:var(--paper);border:1px solid var(--hair);border-radius:10px;padding:26px 18px}
+  .item{text-align:center;max-width:100%}
+  .item svg{max-width:100%;height:auto}
+  .item span{display:block;font-size:10px;letter-spacing:.14em;color:var(--soft);margin-top:12px;text-transform:uppercase}
+
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .compare > div{background:var(--paper);border:1px solid var(--hair);border-radius:10px;padding:22px;text-align:center}
+  .compare b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:600;margin-bottom:18px}
+  .verdict{font-size:12.5px;margin-top:10px;color:var(--terracotta)}
+
+  .phones{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .phone{background:var(--paper);border:1px solid var(--hair);border-radius:22px;padding:10px;overflow:hidden}
+  .phone .scr{background:var(--ivory);border-radius:14px;overflow:hidden}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--hair)}
+  .nav .burger{display:flex;flex-direction:column;gap:3px}
+  .nav .burger i{display:block;width:14px;height:1.4px;background:var(--espresso)}
+  .hero{padding:20px 14px 22px}
+  .hero .k{font-family:var(--serif);font-size:23px;line-height:1.15}
+  .hero .s{font-size:10.5px;color:var(--soft);margin-top:8px}
+  .hero .cta{margin-top:14px;display:inline-block;background:var(--green);color:var(--champagne);font-size:10.5px;letter-spacing:.04em;padding:9px 16px;border-radius:4px}
+  .scr .card{margin:0 12px 16px;border:1px solid var(--hair);border-radius:8px;padding:12px;background:var(--paper)}
+  .scr .card .t{font-family:var(--serif);font-size:13px}
+  .scr .card .d{font-size:9.5px;color:var(--soft);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+  .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:14px;text-align:center}
+
+  .invite{width:100%;background:var(--green);color:var(--champagne);padding:34px 22px;text-align:center}
+  .invite .names{font-family:var(--serif);font-size:26px;line-height:1.2;margin-top:14px}
+  .invite .rule{height:1px;background:rgba(232,220,200,.25);margin:18px 26px}
+  .invite .date{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(232,220,200,.72)}
+  .invite .small{font-size:9px;color:rgba(232,220,200,.6);margin-top:12px;letter-spacing:.08em}
+
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;background:var(--paper);border:1px solid var(--hair);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--hair);vertical-align:top}
+  th{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  tr:last-child td{border-bottom:0}
+  .ok{color:var(--olive);font-weight:600}
+  .warn{color:#B4442F;font-weight:600}
+
+  @media (max-width:640px){
+    .phones{grid-template-columns:1fr}
+    .compare{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Uji ukuran · Arah A</p>
+  <h1>Apakah lengkung Convito bertahan di layar kecil?</h1>
+  <p class="lede">Semua contoh di bawah memakai file logo asli, diperkecil seperti yang akan terjadi di website. Tidak ada yang digambar ulang.</p>
+
+  <section>
+    <h2>1. Wordmark pada lebar nyata</h2>
+    <p class="note">Dibaca dari kiri ke kanan: 260px, 200px, 160px, 120px, 96px.</p>
+    <div class="row" style="margin-top:14px">
+      <div class="item">
+        <svg width="260" viewBox="0 0 360 160" aria-label="Convito 260px"><path d="M154 58V41a26 26 0 0 1 52 0v17" fill="none" stroke="#C0A062" stroke-width="2.5"/><text x="180" y="118" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="60" fill="#241C16">Convito</text></svg>
+        <span>260 px</span>
+      </div>
+      <div class="item">
+        <svg width="200" viewBox="0 0 360 160" aria-label="Convito 200px"><path d="M154 58V41a26 26 0 0 1 52 0v17" fill="none" stroke="#C0A062" stroke-width="2.5"/><text x="180" y="118" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="60" fill="#241C16">Convito</text></svg>
+        <span>200 px</span>
+      </div>
+      <div class="item">
+        <svg width="160" viewBox="0 0 360 160" aria-label="Convito 160px"><path d="M154 58V41a26 26 0 0 1 52 0v17" fill="none" stroke="#C0A062" stroke-width="2.5"/><text x="180" y="118" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="60" fill="#241C16">Convito</text></svg>
+        <span>160 px</span>
+      </div>
+      <div class="item">
+        <svg width="120" viewBox="0 0 360 160" aria-label="Convito 120px"><path d="M154 58V41a26 26 0 0 1 52 0v17" fill="none" stroke="#C0A062" stroke-width="2.5"/><text x="180" y="118" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="60" fill="#241C16">Convito</text></svg>
+        <span>120 px</span>
+      </div>
+      <div class="item">
+        <svg width="96" viewBox="0 0 360 160" aria-label="Convito 96px"><path d="M154 58V41a26 26 0 0 1 52 0v17" fill="none" stroke="#C0A062" stroke-width="2.5"/><text x="180" y="118" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="60" fill="#241C16">Convito</text></svg>
+        <span>96 px</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Titik putusnya: 120px</h2>
+    <p class="note">Pada 120px, lengkung garis 2,5 hampir hilang. Di bawahnya logo harus diganti versi tebal atau ikon saja.</p>
+    <div class="compare">
+      <div>
+        <b>Garis standar 2,5</b>
+        <svg width="120" viewBox="0 0 360 160" aria-label="Convito standar 120px"><path d="M154 58V41a26 26 0 0 1 52 0v17" fill="none" stroke="#C0A062" stroke-width="2.5"/><text x="180" y="118" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="60" fill="#241C16">Convito</text></svg>
+        <div class="verdict">Lengkung memudar jadi bercak pucat.</div>
+      </div>
+      <div>
+        <b>Garis tebal 5 (varian kecil)</b>
+        <svg width="120" viewBox="0 0 360 160" aria-label="Convito tebal 120px"><path d="M154 58V41a26 26 0 0 1 52 0v17" fill="none" stroke="#C0A062" stroke-width="5"/><text x="180" y="118" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="60" fill="#241C16">Convito</text></svg>
+        <div class="verdict">Masih terbaca sebagai lengkung.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Header di ponsel 360px</h2>
+    <p class="note">Yang dipakai: varian 1, lengkung ikut di header. Karena wordmark-nya kecil, lengkung wajib memakai varian garis tebal agar tidak memudar. Varian 2 tetap dicatat sebagai cadangan.</p>
+    <div class="phones">
+      <div>
+        <div class="phone">
+          <div class="scr">
+            <div class="nav">
+              <svg width="104" viewBox="0 0 360 190" aria-label="Convito dengan lengkung"><path d="M150 64V44a30 30 0 0 1 60 0v20" fill="none" stroke="#C0A062" stroke-width="5"/><text x="180" y="140" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="62" fill="#241C16">Convito</text></svg>
+              <span class="burger"><i></i><i></i><i></i></span>
+            </div>
+            <div class="hero">
+              <div class="k">Undangan untuk acaramu yang paling berarti</div>
+              <div class="s">Satu buku tamu untuk semua acara keluarga.</div>
+              <span class="cta">Buat undangan</span>
+            </div>
+            <div class="card"><div class="t">Rina &amp; Bagas</div><div class="d">12 September 2027</div></div>
+          </div>
+        </div>
+        <p class="label">Varian 1 · dipakai</p>
+      </div>
+      <div>
+        <div class="phone">
+          <div class="scr">
+            <div class="nav">
+              <svg width="96" viewBox="0 0 360 160" aria-label="Convito tanpa lengkung"><text x="180" y="118" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="60" fill="#241C16">Convito</text></svg>
+              <span class="burger"><i></i><i></i><i></i></span>
+            </div>
+            <div class="hero">
+              <div class="k">Undangan untuk acaramu yang paling berarti</div>
+              <div class="s">Satu buku tamu untuk semua acara keluarga.</div>
+              <span class="cta">Buat undangan</span>
+            </div>
+            <div class="card"><div class="t">Rina &amp; Bagas</div><div class="d">12 September 2027</div></div>
+          </div>
+        </div>
+        <p class="label">Varian 2 · cadangan</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Sampul undangan di 360px</h2>
+    <p class="note">Di sini A justru paling kuat: lengkung tampil besar, tidak ada masalah ketebalan.</p>
+    <div class="phones" style="grid-template-columns:1fr">
+      <div class="phone" style="max-width:360px;margin:0 auto">
+        <div class="scr">
+          <div class="invite">
+            <svg width="52" height="40" viewBox="0 0 52 40" aria-label="Lengkung"><path d="M4 36V20a22 22 0 0 1 44 0v16" fill="none" stroke="#C8A96A" stroke-width="1.4"/></svg>
+            <div class="names">Rina<br>&amp;<br>Bagas</div>
+            <div class="rule"></div>
+            <div class="date">12 · 09 · 2027</div>
+            <div class="small">Kepada Yth. Bapak H. Ahmad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Ikon: tipis vs tebal</h2>
+    <p class="note">Ikon memakai lengkung yang sama, hanya dipertebal. Di 16px, garis tipis hilang sama sekali.</p>
+    <div class="row" style="margin-top:14px;align-items:center">
+      <div class="item">
+        <svg width="48" height="48" viewBox="0 0 64 64" aria-label="Ikon tebal 48"><rect width="64" height="64" rx="14" fill="#14342B"/><path d="M20 46V31a12 12 0 0 1 24 0v15" fill="none" stroke="#E8DCC8" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <span>48 · tebal</span>
+      </div>
+      <div class="item">
+        <svg width="32" height="32" viewBox="0 0 64 64" aria-label="Ikon tebal 32"><rect width="64" height="64" rx="14" fill="#14342B"/><path d="M20 46V31a12 12 0 0 1 24 0v15" fill="none" stroke="#E8DCC8" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <span>32 · tebal</span>
+      </div>
+      <div class="item">
+        <svg width="16" height="16" viewBox="0 0 64 64" aria-label="Ikon tebal 16"><rect width="64" height="64" rx="14" fill="#14342B"/><path d="M20 46V31a12 12 0 0 1 24 0v15" fill="none" stroke="#E8DCC8" stroke-width="5" stroke-linecap="round"/></svg>
+        <span>16 · tebal</span>
+      </div>
+      <div class="item">
+        <svg width="16" height="16" viewBox="0 0 64 64" aria-label="Ikon tipis 16"><rect width="64" height="64" rx="14" fill="#14342B"/><path d="M20 46V31a12 12 0 0 1 24 0v15" fill="none" stroke="#E8DCC8" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>16 · tipis</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Aturan ukuran untuk A</h2>
+    <table>
+      <thead><tr><th>Situasi</th><th>Yang dipakai</th></tr></thead>
+      <tbody>
+        <tr><td>Halaman utama, sampul undangan, cetak</td><td>Wordmark lengkap dengan lengkung, lebar ≥ 160px</td></tr>
+        <tr><td>Header desktop &amp; ponsel</td><td><span class="ok">Lengkung ikut</span>, lebar 110–140px, wajib varian garis tebal (small)</td></tr>
+        <tr><td>Footer &amp; label kecil</td><td>Wordmark lengkap 110–160px, atau wordmark saja 96–120px</td></tr>
+        <tr><td>Di bawah 96px</td><td><span class="ok">Ikon lengkung tebal</span> tanpa teks</td></tr>
+        <tr><td>Favicon 32px &amp; 16px</td><td>Ikon lengkung, garis 3,5–5, bukan garis 2,5</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Kesimpulan: A kuat di ponsel asalkan header memakai varian garis tebal, bukan file utama yang garisnya 2,5.</p>
+  </section>
+
+</div>
+</body>
+</html>

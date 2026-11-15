@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convito — Brand Exploration v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF6EF;
+    --cream:#F2EFE6;
+    --paper:#FFFFFF;
+    --espresso:#241C16;
+    --ink-soft:#5A4F46;
+    --hairline:#E1D9CB;
+    --brass:#C0A062;
+    --terracotta:#B07A5A;
+    --olive:#6E7459;
+    --green:#14342B;
+    --sage:#8FA58C;
+    --clay:#D8A47F;
+    --champagne:#E8DCC8;
+    --gold:#C8A96A;
+    --night:#12100E;
+    --wine:#5E2A32;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;overflow-x:hidden;background:var(--ivory);color:var(--espresso);
+    font-family:var(--sans);font-weight:400;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px 120px}
+  .eyebrow{
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:600;margin:0 0 18px;
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em}
+  .hero{padding:88px 0 72px;border-bottom:1px solid var(--hairline)}
+  .hero h1{font-size:clamp(64px,11vw,140px);line-height:.95;letter-spacing:-.03em}
+  .hero .tagline{
+    font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);
+    color:var(--terracotta);margin:20px 0 0;
+  }
+  .hero .lede{max-width:58ch;color:var(--ink-soft);margin:22px 0 0;font-size:15.5px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;font-size:12.5px;color:var(--ink-soft)}
+  .hero-meta b{display:block;color:var(--espresso);font-weight:600;letter-spacing:.02em}
+
+  section{padding-top:80px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:8px}
+  .section-head h2{font-size:clamp(28px,3.6vw,40px)}
+  .section-head .count{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+  .section-sub{max-width:64ch;color:var(--ink-soft);margin:10px 0 36px;font-size:15px}
+
+  /* ---------- concept cards ---------- */
+  .concepts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .concept{background:var(--paper);border:1px solid var(--hairline);border-radius:10px;overflow:hidden}
+  .concept.wide{grid-column:1 / -1}
+  .stage{
+    height:230px;display:flex;align-items:center;justify-content:center;
+    position:relative;padding:24px;
+  }
+  .stage svg{max-width:100%;height:auto}
+  .stage.dark{background:var(--night)}
+  .stage.ivory{background:var(--ivory)}
+  .stage.cream{background:var(--cream)}
+  .badge{
+    position:absolute;top:14px;left:14px;font-size:9.5px;letter-spacing:.18em;
+    text-transform:uppercase;padding:5px 9px;border-radius:999px;
+    background:rgba(36,28,22,.06);color:var(--ink-soft);font-weight:600;
+  }
+  .stage.dark .badge{background:rgba(232,220,200,.14);color:var(--champagne)}
+  .meta{padding:22px 24px 26px;border-top:1px solid var(--hairline)}
+  .meta h3{font-size:20px;margin-bottom:6px}
+  .meta p{margin:0;font-size:14px;color:var(--ink-soft)}
+  .dots{display:flex;gap:6px;margin-top:16px}
+  .dots span{width:12px;height:12px;border-radius:50%;display:block;border:1px solid rgba(36,28,22,.12)}
+
+  /* ---------- palettes ---------- */
+  .palettes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .palette{background:var(--paper);border:1px solid var(--hairline);border-radius:10px;padding:24px;min-width:0}
+  .palette h3{font-size:19px;margin-bottom:4px}
+  .palette .use{font-size:12.5px;color:var(--ink-soft);margin:0 0 18px}
+  .swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:6px;overflow:hidden}
+  .swatch{padding:22px 6px 10px;text-align:center;min-width:0;overflow:hidden}
+  .swatch em{display:block;font-style:normal;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  .swatch code{font-family:var(--sans);font-size:9.5px;opacity:.7;letter-spacing:.02em}
+
+  /* ---------- typography ---------- */
+  .type-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+  .type-card{background:var(--paper);border:1px solid var(--hairline);border-radius:10px;padding:28px}
+  .type-card .label{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  .specimen-serif{font-family:var(--serif);font-size:clamp(46px,6vw,76px);line-height:1;margin:18px 0 6px;letter-spacing:-.02em}
+  .specimen-sans{font-size:clamp(34px,4vw,52px);line-height:1.05;margin:18px 0 6px;font-weight:500;letter-spacing:-.02em}
+  .type-card .notes{font-size:13px;color:var(--ink-soft);margin:14px 0 0}
+  .scale{margin-top:22px;border-top:1px solid var(--hairline);padding-top:18px;display:grid;gap:10px}
+  .scale div{display:flex;align-items:baseline;gap:14px;font-size:13px;color:var(--ink-soft)}
+  .scale b{font-family:var(--serif);font-weight:400;color:var(--espresso);font-size:24px;min-width:34px}
+  .tones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+  .tone{background:var(--cream);border-radius:8px;padding:18px 20px}
+  .tone strong{display:block;font-size:13px;margin-bottom:6px}
+  .tone p{margin:0;font-size:13px;color:var(--ink-soft)}
+
+  /* ---------- applications ---------- */
+  .apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .app{background:var(--paper);border:1px solid var(--hairline);border-radius:10px;overflow:hidden}
+  .app .canvas{height:240px;display:flex;align-items:center;justify-content:center;padding:26px;background:var(--cream)}
+  .app .note{padding:16px 20px;font-size:12.5px;color:var(--ink-soft);border-top:1px solid var(--hairline)}
+  .icon-row{display:flex;align-items:flex-end;gap:18px}
+  .applet{border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(36,28,22,.14)}
+  .browser{width:100%;background:#fff;border-radius:8px;box-shadow:0 8px 22px rgba(36,28,22,.10);overflow:hidden}
+  .browser .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#F7F4EE;border-bottom:1px solid var(--hairline)}
+  .browser .bar i{width:7px;height:7px;border-radius:50%;background:#D9D1C4;display:block}
+  .browser .bar .url{margin-left:8px;font-size:8.5px;color:#9A8F82;letter-spacing:.04em}
+  .browser .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px}
+  .browser .nav .brand{font-family:var(--serif);font-size:14px;letter-spacing:.02em}
+  .browser .nav .links{display:flex;gap:10px;font-size:7.5px;color:#9A8F82;letter-spacing:.06em;text-transform:uppercase}
+  .browser .body{padding:14px;border-top:1px solid var(--hairline)}
+  .browser .body .k{font-family:var(--serif);font-size:17px;line-height:1.2;margin-bottom:4px}
+  .browser .body .s{font-size:7.5px;color:#9A8F82;letter-spacing:.05em}
+  .invite{
+    width:100%;max-width:190px;background:var(--green);color:var(--champagne);
+    border-radius:3px;padding:22px 16px;text-align:center;
+    box-shadow:0 10px 26px rgba(20,52,43,.28);
+  }
+  .invite .arch{margin:0 auto 12px}
+  .invite .names{font-family:var(--serif);font-size:15px;line-height:1.25;letter-spacing:.01em}
+  .invite .date{font-size:7.5px;letter-spacing:.26em;text-transform:uppercase;margin-top:10px;color:rgba(232,220,200,.75)}
+  .invite .rule{height:1px;background:rgba(232,220,200,.28);margin:14px 18px}
+
+  /* ---------- recommendation ---------- */
+  .reco{background:var(--green);color:var(--champagne);border-radius:12px;padding:48px;margin-top:80px}
+  .reco .eyebrow{color:rgba(232,220,200,.6)}
+  .reco h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:16px;color:#F4EEE2}
+  .reco p{color:rgba(232,220,200,.82);font-size:15px;max-width:62ch;margin:0 0 14px}
+  .reco ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+  .reco li{font-size:14.5px;color:rgba(232,220,200,.9);padding-left:26px;position:relative}
+  .reco li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;border:1.5px solid var(--gold);border-radius:999px 999px 0 0}
+  .reco .sign{font-family:var(--serif);font-style:italic;font-size:18px;color:#F4EEE2;margin-top:28px}
+
+  /* ---------- do / dont ---------- */
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+  .rule-card{background:var(--paper);border:1px solid var(--hairline);border-radius:10px;padding:26px}
+  .rule-card h3{font-size:17px;margin-bottom:14px}
+  .rule-card ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-soft)}
+  .rule-card li{margin-bottom:8px}
+
+  /* ---------- files ---------- */
+  .files{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
+  .files th,.files td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--hairline)}
+  .files th{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  .files code{font-size:12.5px;background:var(--cream);padding:2px 6px;border-radius:4px}
+
+  footer{margin-top:72px;border-top:1px solid var(--hairline);padding-top:24px;font-size:12px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (max-width:900px){
+    .concepts,.palettes,.apps,.rules,.type-grid{grid-template-columns:1fr}
+    .tones{grid-template-columns:1fr}
+    .reco{padding:32px}
+  }
+  @media (max-width:520px){
+    .swatch em{display:none}
+    .swatch code{font-size:8px;letter-spacing:0}
+    .swatch{padding:20px 2px 9px}
+    .palette{padding:18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Arsip eksplorasi</p>
+    <h1>Convito</h1>
+    <p class="tagline">Undangan untuk acaramu yang paling berarti.</p>
+    <p class="lede"><strong>Arah A dikunci</strong> sebagai identitas Convito. Empat arah lain disimpan sebagai arsip keputusan, bukan bagian dari sistem brand. Semua arah bermula dari satu ide: <strong>lengkung</strong> sebagai serambi, tempat tamu disambut.</p>
+    <div class="hero-meta">
+      <div><b>Nama</b>Convito — jamuan</div>
+      <div><b>Kategori</b>Undangan &amp; buku tamu digital</div>
+      <div><b>Khalayak</b>Keluarga Indonesia, semua jenis acara</div>
+      <div><b>Kesan</b>Hangat · tenang · mahal</div>
+    </div>
+  </header>
+
+  <!-- ================= LIMA ARAH ================= -->
+  <section>
+    <div class="section-head">
+      <h2>Lima arah logo <span style="font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)">arsip</span></h2>
+      <span class="count">01 — 05</span>
+    </div>
+    <p class="section-sub">Setiap arah sengaja dibuat untuk nada yang berbeda. Arah A dipakai; empat sisanya menjadi arsip keputusan, bukan bagian dari sistem.</p>
+
+    <div class="concepts">
+
+      <!-- A -->
+      <article class="concept wide">
+        <div class="stage ivory">
+          <span class="badge">A · terpilih</span>
+          <svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="Convito wordmark dengan lengkung">
+            <path d="M204 72V49a26 26 0 0 1 52 0v23" fill="none" stroke="#C0A062" stroke-width="2.5"/>
+            <text x="230" y="140" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="66" fill="#241C16" letter-spacing="0.4">Convito</text>
+          </svg>
+        </div>
+        <div class="meta">
+          <h3>A · Lengkung &amp; serif</h3>
+          <p>Lengkung tipis sebagai serambi di atas wordmark serif. Klasik seperti kop surat jamuan, tapi tetap lapang. Paling kuat untuk acara besar dan kesan premium.</p>
+          <div class="dots">
+            <span style="background:#FAF6EF"></span><span style="background:#241C16"></span>
+            <span style="background:#C0A062"></span><span style="background:#B07A5A"></span>
+            <span style="background:#6E7459"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- B -->
+      <article class="concept">
+        <div class="stage cream">
+          <span class="badge">B</span>
+          <svg viewBox="0 0 360 170" width="360" height="170" role="img" aria-label="Convito gaya menu">
+            <text x="180" y="76" text-anchor="middle" font-family="Manrope, sans-serif" font-size="27" font-weight="600" letter-spacing="9" fill="#241C16">CONVITO</text>
+            <line x1="74" y1="98" x2="150" y2="98" stroke="#B07A5A" stroke-width="1"/>
+            <circle cx="180" cy="98" r="3" fill="#B07A5A"/>
+            <line x1="210" y1="98" x2="286" y2="98" stroke="#B07A5A" stroke-width="1"/>
+            <text x="180" y="122" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" letter-spacing="3" fill="#6E7459">UNDANGAN UNTUK MOMEN TERINDAHMU</text>
+          </svg>
+        </div>
+        <div class="meta">
+          <h3>B · Kepala menu</h3>
+          <p>Tipografi berjarak lebar dengan garis dan titik, seperti kepala menu restoran. Sangat rapi untuk header website, tapi kurang punya tanda pengenal sendiri.</p>
+          <div class="dots">
+            <span style="background:#F2EFE6"></span><span style="background:#241C16"></span>
+            <span style="background:#B07A5A"></span><span style="background:#6E7459"></span>
+            <span style="background:#C0A062"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- C -->
+      <article class="concept">
+        <div class="stage dark">
+          <span class="badge">C</span>
+          <svg viewBox="0 0 360 200" width="360" height="200" role="img" aria-label="Convito seal">
+            <circle cx="180" cy="100" r="76" fill="none" stroke="#C8A96A" stroke-width="1"/>
+            <circle cx="180" cy="100" r="68" fill="none" stroke="#C8A96A" stroke-width="0.6" opacity=".55"/>
+            <text x="180" y="126" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="66" fill="#E8DCC8">C</text>
+            <text x="180" y="150" text-anchor="middle" font-family="Manrope, sans-serif" font-size="7.5" letter-spacing="3.4" fill="#C8A96A">CONVITO</text>
+          </svg>
+        </div>
+        <div class="meta">
+          <h3>C · Segel</h3>
+          <p>Lingkaran ganda dan huruf C seperti segel lilin di kartu undangan. Sangat cocok untuk avatar, stempel amplop, dan undangan berkelas malam.</p>
+          <div class="dots">
+            <span style="background:#12100E"></span><span style="background:#E8DCC8"></span>
+            <span style="background:#C8A96A"></span><span style="background:#5E2A32"></span>
+            <span style="background:#14342B"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- D -->
+      <article class="concept">
+        <div class="stage ivory">
+          <span class="badge">D</span>
+          <svg viewBox="0 0 360 190" width="360" height="190" role="img" aria-label="Convito lengkung penuh">
+            <path d="M158 88V54a22 22 0 0 1 44 0v34Z" fill="#B07A5A"/>
+            <path d="M167 88V57a13 13 0 0 1 26 0v31Z" fill="#FAF6EF"/>
+            <text x="180" y="130" text-anchor="middle" font-family="Manrope, sans-serif" font-size="21" font-weight="600" letter-spacing="7" fill="#241C16">CONVITO</text>
+          </svg>
+        </div>
+        <div class="meta">
+          <h3>D · Gerbang</h3>
+          <p>Lengkung pejal seperti pintu masuk rumah. Paling bersahabat untuk semua jenis acara dan paling mudah dibaca dalam ukuran kecil.</p>
+          <div class="dots">
+            <span style="background:#B07A5A"></span><span style="background:#FAF6EF"></span>
+            <span style="background:#241C16"></span><span style="background:#6E7459"></span>
+            <span style="background:#C0A062"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- E -->
+      <article class="concept">
+        <div class="stage cream">
+          <span class="badge">E</span>
+          <svg viewBox="0 0 420 170" width="420" height="170" role="img" aria-label="Convito monogram dan lowercase">
+            <path d="M120 46a40 40 0 1 0 0 78" fill="none" stroke="#14342B" stroke-width="14" stroke-linecap="butt"/>
+            <text x="180" y="108" font-family="Manrope, sans-serif" font-size="46" font-weight="500" letter-spacing="-1.5" fill="#14342B">convito</text>
+          </svg>
+        </div>
+        <div class="meta">
+          <h3>E · Monogram &amp; huruf kecil</h3>
+          <p>Arah paling "produk digital": C geometris, huruf kecil, tanpa hiasan. Bagus untuk aplikasi dan antarmuka, tapi kehilangan kehangatan jamuan.</p>
+          <div class="dots">
+            <span style="background:#14342B"></span><span style="background:#F2EFE6"></span>
+            <span style="background:#8FA58C"></span><span style="background:#D8A47F"></span>
+            <span style="background:#E8DCC8"></span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= PALET ================= -->
+  <section>
+    <div class="section-head">
+      <h2>Empat palet warna</h2>
+      <span class="count">Warna</span>
+    </div>
+    <p class="section-sub">Satu palet dipakai untuk brand dan antarmuka, bukan dua sistem terpisah. Semua palet memakai kertas hangat, bukan putih murni — supaya undangan terasa seperti kertas, bukan layar.</p>
+
+    <div class="palettes">
+      <div class="palette">
+        <h3>Primary</h3>
+        <p class="use">Palet utama · hangat, netral, semua jenis acara</p>
+        <div class="swatches">
+          <div class="swatch" style="background:#FAF6EF;color:#241C16"><em>Paper</em><code>#FAF6EF</code></div>
+          <div class="swatch" style="background:#241C16;color:#FAF6EF"><em>Ink</em><code>#241C16</code></div>
+          <div class="swatch" style="background:#B07A5A;color:#fff"><em>Terracotta</em><code>#B07A5A</code></div>
+          <div class="swatch" style="background:#6E7459;color:#fff"><em>Olive</em><code>#6E7459</code></div>
+          <div class="swatch" style="background:#C0A062;color:#241C16"><em>Brass</em><code>#C0A062</code></div>
+        </div>
+      </div>
+
+      <div class="palette">
+        <h3>Action</h3>
+        <p class="use">Untuk halaman utama &amp; tombol aksi utama</p>
+        <div class="swatches">
+          <div class="swatch" style="background:#F2EFE6;color:#14342B"><em>Cream</em><code>#F2EFE6</code></div>
+          <div class="swatch" style="background:#14342B;color:#E8DCC8"><em>Forest</em><code>#14342B</code></div>
+          <div class="swatch" style="background:#8FA58C;color:#14342B"><em>Sage</em><code>#8FA58C</code></div>
+          <div class="swatch" style="background:#D8A47F;color:#241C16"><em>Clay</em><code>#D8A47F</code></div>
+          <div class="swatch" style="background:#E8DCC8;color:#241C16"><em>Champagne</em><code>#E8DCC8</code></div>
+        </div>
+      </div>
+
+      <div class="palette">
+        <h3>Dark</h3>
+        <p class="use">Untuk undangan bertema malam &amp; segel</p>
+        <div class="swatches">
+          <div class="swatch" style="background:#12100E;color:#E8DCC8"><em>Night</em><code>#12100E</code></div>
+          <div class="swatch" style="background:#E8DCC8;color:#12100E"><em>Champagne</em><code>#E8DCC8</code></div>
+          <div class="swatch" style="background:#C8A96A;color:#12100E"><em>Gold</em><code>#C8A96A</code></div>
+          <div class="swatch" style="background:#5E2A32;color:#E8DCC8"><em>Wine</em><code>#5E2A32</code></div>
+          <div class="swatch" style="background:#14342B;color:#E8DCC8"><em>Forest</em><code>#14342B</code></div>
+        </div>
+      </div>
+
+      <div class="palette">
+        <h3>Surface</h3>
+        <p class="use">Untuk dashboard &amp; formulir · kontras &amp; keterbacaan</p>
+        <div class="swatches">
+          <div class="swatch" style="background:#FFFFFF;color:#1A1A1A"><em>White</em><code>#FFFFFF</code></div>
+          <div class="swatch" style="background:#1A1A1A;color:#fff"><em>Charcoal</em><code>#1A1A1A</code></div>
+          <div class="swatch" style="background:#E7E3DC;color:#1A1A1A"><em>Line</em><code>#E7E3DC</code></div>
+          <div class="swatch" style="background:#14342B;color:#E8DCC8"><em>Forest</em><code>#14342B</code></div>
+          <div class="swatch" style="background:#B4442F;color:#fff"><em>Error</em><code>#B4442F</code></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIPOGRAFI ================= -->
+  <section>
+    <div class="section-head">
+      <h2>Tipografi</h2>
+      <span class="count">Dua huruf</span>
+    </div>
+    <p class="section-sub">Satu serif untuk emosi (judul undangan, nama pasangan, nama acara), satu sans untuk kejelasan (antarmuka, formulir, tombol). Jangan pernah memakai serif untuk teks kecil di dashboard.</p>
+
+    <div class="type-grid">
+      <div class="type-card">
+        <span class="label">Judul · Fraunces</span>
+        <div class="specimen-serif">Undangan untuk<br>acaramu yang paling berarti.</div>
+        <p class="notes">Serif berkarakter, hangat, sedikit jurnalistik. Bobot 300–400 untuk judul besar, 500 untuk nama acara di undangan. Alternatif gratis: Playfair Display, Lora, Instrument Serif.</p>
+        <div class="scale">
+          <div><b>64</b> H1 · judul halaman</div>
+          <div><b>40</b> H2 · nama acara</div>
+          <div><b>24</b> H3 · subjudul</div>
+        </div>
+      </div>
+      <div class="type-card">
+        <span class="label">Antarmuka · Manrope</span>
+        <div class="specimen-sans">Buat undangan<br>dalam 5 menit.</div>
+        <p class="notes">Sans geometris dengan keterbacaan tinggi di layar kecil. Bobot 400 untuk isi, 600 untuk label &amp; tombol. Alternatif: Inter, DM Sans, Plus Jakarta Sans.</p>
+        <div class="scale">
+          <div><b>18</b> Isi utama</div>
+          <div><b>15</b> Isi sekunder</div>
+          <div><b>11</b> Label · huruf jarak lebar</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tones">
+      <div class="tone"><strong>Hangat, bukan manis</strong><p>"Undanganmu siap dibagikan." Bukan "Yeay, undanganmu jadi! 🎉"</p></div>
+      <div class="tone"><strong>Tenang, bukan kaku</strong><p>"Tamu, RSVP, buku tamu." Istilah yang dipakai orang sehari-hari.</p></div>
+      <div class="tone"><strong>Percaya, bukan menjual</strong><p>Tanpa kata "gratis", "promo", atau "terbatas".</p></div>
+    </div>
+  </section>
+
+  <!-- ================= APLIKASI ================= -->
+  <section>
+    <div class="section-head">
+      <h2>Penerapan</h2>
+      <span class="count">Aset</span>
+    </div>
+    <p class="section-sub">Semua arah harus bisa hidup di tiga tempat: ikon 32px, header website, dan sampul undangan di layar ponsel.</p>
+
+    <div class="apps">
+      <div class="app">
+        <div class="canvas">
+          <div class="icon-row">
+            <div class="applet"><svg width="88" height="88" viewBox="0 0 64 64" aria-label="Ikon Convito 88px"><rect width="64" height="64" rx="14" fill="#14342B"/><path d="M20 46V31a12 12 0 0 1 24 0v15" fill="none" stroke="#E8DCC8" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+            <div class="applet"><svg width="48" height="48" viewBox="0 0 64 64" aria-label="Ikon Convito 48px"><rect width="64" height="64" rx="14" fill="#14342B"/><path d="M20 46V31a12 12 0 0 1 24 0v15" fill="none" stroke="#E8DCC8" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+            <div class="applet"><svg width="32" height="32" viewBox="0 0 64 64" aria-label="Ikon Convito 32px"><rect width="64" height="64" rx="14" fill="#14342B"/><path d="M20 46V31a12 12 0 0 1 24 0v15" fill="none" stroke="#E8DCC8" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          </div>
+        </div>
+        <div class="note">Ikon aplikasi &amp; favicon — lengkung champagne di atas hijau tua. Masih terbaca di 32px.</div>
+      </div>
+
+      <div class="app">
+        <div class="canvas">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><span class="url">convito.vercel.app</span></div>
+            <div class="nav">
+              <span class="brand">Convito</span>
+              <span class="links"><span>Acara</span><span>Tamu</span><span>Masuk</span></span>
+            </div>
+            <div class="body">
+              <div class="k">Undangan untuk acaramu yang paling berarti</div>
+              <div class="s">Satu buku tamu untuk semua acara keluarga.</div>
+            </div>
+          </div>
+        </div>
+        <div class="note">Header website: lengkung ikut, 110–140px, memakai varian garis tebal agar tidak memudar.</div>
+      </div>
+
+      <div class="app">
+        <div class="canvas">
+          <div class="invite">
+            <svg class="arch" width="34" height="26" viewBox="0 0 34 26" aria-hidden="true">
+              <path d="M2 24V13a15 15 0 0 1 30 0v11" fill="none" stroke="#C8A96A" stroke-width="1.2"/>
+            </svg>
+            <div class="names">Rina<br>&amp;<br>Bagas</div>
+            <div class="rule"></div>
+            <div class="date">12 · 09 · 2027</div>
+          </div>
+        </div>
+        <div class="note">Sampul undangan: lengkung dan emas di atas hijau tua terasa seperti kertas bertekan, bukan template.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REKOMENDASI ================= -->
+  <div class="reco">
+    <p class="eyebrow">Keputusan</p>
+    <h2>Arah A, palet Primary, ikon lengkung</h2>
+    <p>Arah A memberi Convito sesuatu yang tidak dimiliki pesaing: ketenangan. Situs undangan lain berlomba dengan animasi dan emas berkilau; Convito justru terasa seperti kertas tebal dan ruang yang lapang.</p>
+    <ul>
+      <li><strong>Logo utama:</strong> wordmark serif + lengkung kuningan (A) untuk header, sampul, dan materi cetak.</li>
+      <li><strong>Ikon:</strong> lengkung yang sama dengan logo, hanya dipertebal — dipakai untuk favicon, avatar WhatsApp, dan ikon aplikasi. Bukan mengambil bentuk dari arah lain.</li>
+      <li><strong>Warna:</strong> Primary sebagai dasar; Action untuk tombol dan blok ajakan; Dark hanya untuk tema undangan, bukan untuk antarmuka.</li>
+      <li><strong>Serif untuk emosi, sans untuk pekerjaan.</strong> Nama acara dan judul memakai Fraunces; semua formulir, tabel tamu, dan tombol memakai Manrope.</li>
+    </ul>
+    <div class="sign">— Convito, undangan untuk acaramu yang paling berarti.</div>
+  </div>
+
+  <!-- ================= ATURAN ================= -->
+  <section>
+    <div class="section-head">
+      <h2>Aturan pakai</h2>
+      <span class="count">Do / Don't</span>
+    </div>
+    <div class="rules">
+      <div class="rule-card">
+        <h3>Lakukan</h3>
+        <ul>
+          <li>Beri ruang kosong minimal setinggi huruf C di sekeliling logo.</li>
+          <li>Pakai versi gelap di atas hijau tua atau foto gelap.</li>
+          <li>Jaga lebar lengkung selalu 52 satuan pada wordmark — jangan diregangkan.</li>
+          <li>Ukuran minimum wordmark: 96px lebar di layar, 24mm di cetak.</li>
+          <li>Gunakan satu warna aksen per layar; sisanya netral.</li>
+        </ul>
+      </div>
+      <div class="rule-card">
+        <h3>Jangan</h3>
+        <ul>
+          <li>Menambahkan bayangan, gradien, atau efek timbul pada logo.</li>
+          <li>Memakai serif untuk teks di bawah 14px.</li>
+          <li>Menaruh lengkung di samping wordmark — posisinya selalu di atas, di tengah.</li>
+          <li>Memakai emas sebagai warna teks isi; emas hanya untuk garis dan aksen.</li>
+          <li>Menulis "Convito Invitation" berulang di navigasi; cukup "Convito".</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ASET ================= -->
+  <section>
+    <div class="section-head">
+      <h2>Aset yang sudah dibuat</h2>
+      <span class="count">SVG</span>
+    </div>
+    <table class="files">
+      <thead><tr><th>File</th><th>Dipakai untuk</th></tr></thead>
+      <tbody>
+        <tr><td><code>brand/logo/convito-wordmark-arch.svg</code></td><td>Logo utama di latar terang — header, halaman utama, materi cetak</td></tr>
+        <tr><td><code>brand/logo/convito-wordmark-small.svg</code></td><td>Varian garis tebal untuk ukuran 96–160px</td></tr>
+        <tr><td><code>brand/logo/convito-wordmark-arch-dark.svg</code></td><td>Logo utama di latar gelap — footer, sampul undangan bertema malam</td></tr>
+        <tr><td><code>brand/logo/convito-mark.svg</code></td><td>Lengkung saja, untuk watermark dan penempatan sempit</td></tr>
+        <tr><td><code>brand/favicon.svg</code></td><td>Favicon, ikon aplikasi, avatar WhatsApp</td></tr>
+        <tr><td><code>brand/mobile-size-test.html</code></td><td>Bukti ukuran: logo di 260–96px dan ikon 16px</td></tr>
+        <tr><td><code>brand/archive/index.html</code></td><td>Brand board ini (arsip)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <span>Convito — brand exploration v1</span>
+    <span>Arsip eksplorasi brand · arah A dikunci</span>
+  </footer>
+
+</div>
+</body>
+</html>
