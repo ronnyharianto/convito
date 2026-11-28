@@ -29,6 +29,16 @@ package manager, or build yet.
 - `develop` — daily work. Commits go here first, then move to `main` when a version is
   ready.
 
+## License
+
+The code and documentation in this repository are under the Apache License 2.0, in
+`LICENSE`. You are welcome to use them, change them, and contribute.
+
+The brand is not part of that license. The name Convito, the logo files in `brand/`, and
+the visual identity in `brand/BRAND.md` stay with their owner. Section 6 of the license
+grants no permission to use the trade names, trademarks, or product names of the licensor,
+so a fork carries its own name, logo, and identity.
+
 ## Reading order
 
 Start with `brand/BRAND.md`, then `docs/PRODUCT.md`.
